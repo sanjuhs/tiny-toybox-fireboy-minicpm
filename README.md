@@ -1,9 +1,9 @@
 ---
-title: Toy Room V3 - Sanjay Prasad H S
+title: Tiny Toybox - Fire Boy
 sdk: docker
 app_port: 7860
 pinned: false
-short_description: Fire Boy MiniCPM-V VLA virtual pet by Sanjay Prasad H S.
+short_description: Fire Boy, a MiniCPM-V vision-language-action virtual toy.
 license: mit
 tags:
   - minicpm
@@ -30,7 +30,9 @@ models:
   - openbmb/MiniCPM-V-4_6
 ---
 
-# Tiny Toybox: Fire Boy MiniCPM-V VLA
+# Tiny Toybox — Fire Boy
+
+<p align="center"><i>A vision-language-action virtual toy: MiniCPM-V for the brain, MuJoCo for the body, Three.js for the room, Claude for the build.</i></p>
 
 <p align="center">
   <a href="https://build-small-hackathon-toy-room-v3.hf.space/toy-v3"><img alt="Hugging Face Space" src="https://img.shields.io/badge/Hugging%20Face-Space-ffcc4d?logo=huggingface&logoColor=black"></a>

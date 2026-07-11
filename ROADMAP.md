@@ -65,6 +65,69 @@ is a separately runnable pipeline, designed and code-reviewed with Claude:
 
 ---
 
+## How We'll Build It
+
+The build method stays the same one that worked so far, with Claude as the pair
+throughout:
+
+1. **Scripts over hands.** Every asset step (SAM extraction, mesh repair, rigging,
+   retargeting) is a rerunnable script, so a fifth character costs minutes, not days.
+2. **Contract-first actions.** The VLA never emits free-form behavior; it fills a
+   bounded skill contract that the runtime validates before anything moves.
+3. **Proof artifacts at every rung.** Each training experiment ships with rollout
+   videos, loss curves, and success tables checked into the repo — no unverifiable claims.
+4. **Traces feed training.** Every real play session appends to
+   `data/traces/pet-actions.jsonl`; the data engine turns play into the next dataset.
+5. **Small before big.** Frozen heads before LoRA, LoRA before RL, cloud before
+   on-device — each rung must beat the previous one on the fixed eval suite to land.
+
+## How We'll Deploy It
+
+A deployment ladder that trades latency against capability:
+
+| Stage | Where it runs | What it unlocks |
+| --- | --- | --- |
+| Now | HF Space (Docker) + Modal serverless GPU | Playable demo, warm-worker inference, zero install |
+| Next | Dedicated web app + Modal autoscaling | Accounts, persistent pets, multiplayer rooms |
+| Then | PWA / mobile wrapper (WebGL + touch) | Pocket toy: touch, voice, notifications — the Tamagotchi loop |
+| Later | Distilled policy in-browser (WebGPU) or on-device | Offline play, sub-100ms reactions, no inference bill |
+
+Cost control is part of the design: the big model only handles novel commands; common
+skills route to cached policies or the distilled student, and scale-down windows keep
+GPU spend proportional to actual play.
+
+## The Talking Tom Path
+
+What made Talking Tom a billion-download toy wasn't intelligence — it was **instant,
+embodied reactivity**. Mapping that onto this stack:
+
+| Talking Tom ingredient | Tiny Toybox equivalent |
+| --- | --- |
+| Instant touch reactions | Local reflex layer: pokes, drags, and tickles trigger canned rig animations with zero model latency; the VLA only handles considered actions |
+| Voice talkback | Streaming speech in/out around the action loop; Fire Boy already has a babyish voice profile — next is real-time mimicry and pitch-shifted echo |
+| Emotive face | Blendshape hints already flow from the vision policy; drive a full expression set (happy, grumpy, sleepy, mischievous) from mood state |
+| Care loop | Needs simulation (hunger, energy, play) that the player services — and that biases which skills the VLA picks |
+| Mini-games | The physics room is the game engine: fetch, stacking, recycling races, hide-and-seek with the pet camera |
+| Personality that compounds | Persistent memory of names, rules, and habits — the thing Talking Tom never had, and the reason a VLA pet can be more than a soundboard |
+
+The key difference from Talking Tom: our reactions aren't scripted responses to touch
+zones — they're a learned policy grounded in what the pet actually sees. The reflex
+layer buys the instant feel; the VLA buys the "it actually understood me" moments.
+
+## Different Ways To Build It
+
+There are several viable architectures for a virtual-toy VLA; we're deliberately
+walking the ladder rather than betting on one:
+
+| Approach | Pros | Cons | Status |
+| --- | --- | --- | --- |
+| Frozen backbone + small heads | Cheap, fast to train, fully inspectable | Grounding limited by frozen features | ✅ Shipped |
+| LoRA through the VL trunk | Better spatial/color grounding, still cheap | Needs careful eval to avoid regressions | Next |
+| End-to-end omni fine-tune | Single model for voice + vision + action | Expensive, opaque, hard to bound | Research |
+| RL over long rollouts | Emergent multi-step behavior (tidy, fetch) | Reward hacking risk; needs the policy-registry safety envelope | Phase 2 |
+| Distilled student policy | On-device, offline, near-zero latency | Caps capability at what the teacher demonstrated | Phase 4 |
+| LLM planner + behavior tree (no VLA) | Trivial to ship, no training | Not grounded in vision; the toy is faking it | Baseline only |
+
 ## How Claude Is Used Throughout
 
 | Layer | Claude's role |
