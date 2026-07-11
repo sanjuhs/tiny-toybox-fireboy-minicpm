@@ -6,8 +6,6 @@ pinned: false
 short_description: Fire Boy MiniCPM-V VLA virtual pet by Sanjay Prasad H S.
 license: mit
 tags:
-  - build-small-hackathon
-  - thousand-token-wood
   - minicpm
   - minicpm-v
   - minicpm-o
@@ -19,23 +17,14 @@ tags:
   - threejs
   - mujoco
   - modal
-  - codex
-  - openai-codex
+  - claude
+  - claude-code
+  - anthropic
   - agents
   - gradio
   - custom-ui
   - research-demo
   - serverless-inference
-  - "track:wood"
-  - "sponsor:openbmb"
-  - "sponsor:openai"
-  - "sponsor:modal"
-  - "achievement:offgrid"
-  - "achievement:welltuned"
-  - "achievement:offbrand"
-  - "achievement:llama"
-  - "achievement:sharing"
-  - "achievement:fieldnotes"
 models:
   - openbmb/MiniCPM-o-4_5
   - openbmb/MiniCPM-V-4_6
@@ -47,7 +36,8 @@ models:
   <a href="https://build-small-hackathon-toy-room-v3.hf.space/toy-v3"><img alt="Hugging Face Space" src="https://img.shields.io/badge/Hugging%20Face-Space-ffcc4d?logo=huggingface&logoColor=black"></a>
   <a href="https://huggingface.co/build-small-hackathon/fireboy-minicpm-v-4-6-vla"><img alt="MiniCPM-V 4.6 VLA model" src="https://img.shields.io/badge/MiniCPM--V%204.6-VLA-4c8bf5"></a>
   <a href="https://modal.com"><img alt="Modal runtime" src="https://img.shields.io/badge/Modal-serverless%20inference-111111"></a>
-  <a href="https://openai.com/codex"><img alt="OpenAI Codex assisted" src="https://img.shields.io/badge/OpenAI%20Codex-assisted-10a37f"></a>
+  <a href="https://claude.com/claude-code"><img alt="Built with Claude" src="https://img.shields.io/badge/Claude%20(Fable)-AI%20collaborator-d97757"></a>
+  <a href="ROADMAP.md"><img alt="Roadmap" src="https://img.shields.io/badge/Roadmap-what's%20next-8a2be2"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
@@ -73,9 +63,9 @@ models:
   </a>
 </p>
 
-`minicpm-v` `vision-language-action` `virtual-pet` `threejs` `mujoco` `modal` `codex` `gradio` `hackathon` `serverless-inference` `research-demo` `track:wood` `sponsor:openbmb` `sponsor:openai` `sponsor:modal`
+`minicpm-v` `vision-language-action` `virtual-pet` `threejs` `mujoco` `modal` `claude` `gradio` `serverless-inference` `research-demo`
 
-## Creator And Submission Links
+## Creator Links
 
 | Item | Link |
 | --- | --- |
@@ -92,11 +82,23 @@ models:
 
 ## What This Is
 
-Tiny Toybox is a Build Small Hackathon project about making a small virtual creature feel less like a chatbot and more like a toy that lives in a room. The inspiration is a mix of Tamagotchi, Talking Tom, Pokemon-style companion play, and the dream of tiny embodied agents that can observe, decide, remember, and form habits over time.
+Tiny Toybox is a project about making a small virtual creature feel less like a chatbot and more like a toy that lives in a room. The inspiration is a mix of Tamagotchi, Talking Tom, Pokemon-style companion play, and the dream of tiny embodied agents that can observe, decide, remember, and form habits over time.
 
 The shipped demo focuses on **Fire Boy**, a small rigged character in **Toy Room v3**. You can drag him, pet/touch him, drop toys into the scene, ask him to pick up a ball, run around, or find and eat a berry. The point of the demo is visible causality: model call, action contract, physics result, retargeted animation, and training evidence are all inspectable.
 
 This repo is also a research artifact for the question: **how do we turn a compact vision-language model such as MiniCPM-V 4.6 into a vision-language-action controller for a virtual pet?**
+
+The project started as a hackathon build and is now an ongoing effort — see the **[ROADMAP](ROADMAP.md)** for where it goes next: a Claude-assisted character factory, a VLA training ladder built from scratch, persistent pet memory, and an on-device distilled policy.
+
+## Built With Claude
+
+**Claude (Fable, via Claude Code)** is the AI collaborator on this project, and its role grows in the next phase:
+
+- **Modeling and rigging** — this is where Claude has been genuinely load-bearing: writing and iterating headless Blender scripts, repairing broken SAM 3D extractions (merge doubles, recalculate normals, stretch-repair passes), rigging all four characters from unclothed base bodies, and debugging GLB↔MuJoCo skeleton alignment.
+- **VLA pipeline design** — designing the training ladder (frozen router → LoRA → trajectory supervision → RL → distilled student) that turns MiniCPM-V into an action model for a tiny virtual toy.
+- **Runtime and docs** — FastAPI/Three.js feature work, action-contract validation, the research writeups, [CLAUDE.md](CLAUDE.md), and [ROADMAP.md](ROADMAP.md).
+
+The rule for AI-built steps everywhere in this repo: keep them **inspectable** — scripts over manual edits, proof artifacts over claims, bounded action contracts over free-form output.
 
 ## Demo Links
 
@@ -159,7 +161,7 @@ The active embodied VLA route uses:
 - **Policy proof:** MuJoCo and retargeting artifacts stored in the model/dataset repos.
 - **Runtime:** Modal-hosted MiniCPM-V router first, with MiniCPM-o 4.5 as a separate general PET/chat fallback lane.
 
-This is not the only way to build a VLA. A stronger future version could train LoRA adapters through the vision-language trunk, fine-tune an omni model end to end, distill a fast local student policy, or use reinforcement learning over longer rollouts. This hackathon version keeps the system inspectable: frozen model, small action head, explicit action contract, visible physics result.
+This is not the only way to build a VLA. The [ROADMAP](ROADMAP.md) lays out the full ladder we're building with Claude: LoRA adapters through the vision-language trunk, trajectory-level supervision from recorded rollouts, reinforcement learning over longer rollouts, and a distilled fast local student policy. The shipped version keeps the system inspectable: frozen model, small action head, explicit action contract, visible physics result.
 
 ## Modeling Pipeline
 
@@ -171,7 +173,7 @@ This is not the only way to build a VLA. A stronger future version could train L
   </tr>
   <tr>
     <td><b>1. Character concept</b><br>Fire Boy started as generated character art and part references.</td>
-    <td><b>2. SAM and rigging</b><br>Image parts were converted to 3D assets, cleaned, rigged, and prepared as GLB bodies.</td>
+    <td><b>2. SAM and rigging</b><br>Image parts were converted to 3D assets, then cleaned, rigged, and prepared as GLB bodies through Claude-written headless Blender scripts (mesh repair, normals, stretch fixes, bones, sockets).</td>
     <td><b>3. Physics alignment</b><br>The visual rig was aligned with MuJoCo-style skeleton and policy rollout artifacts.</td>
   </tr>
 </table>
@@ -214,16 +216,6 @@ This is not the only way to build a VLA. A stronger future version could train L
   </tr>
 </table>
 
-## Hackathon Prize Map
-
-| Track or prize | Why this repo qualifies |
-| --- | --- |
-| MiniCPM | The embodied route is built around `openbmb/MiniCPM-V-4.6`, with MiniCPM-o 4.5 as a separate fallback PET lane. |
-| OpenAI Codex | Codex was used throughout the build: UI scaffolding, routing, docs, evidence pages, runbooks, debugging, and commit-sized fixes. |
-| Modal | Modal hosts the serverless MiniCPM-V VLA router and MiniCPM-o fallback gateway with warmup/timeout settings for demo reliability. |
-| Thousand Token Wood | The project is a small virtual toy world where a tiny embodied pet observes, reacts, speaks, moves, and uses physics. |
-| Best Demo | The Space includes a playable page, research page, policy gallery, PDF, screenshots, video, model repo, and dataset repo. |
-
 ## Repository Map
 
 | Path | Purpose |
@@ -256,11 +248,11 @@ The public Space uses environment variables for real Modal endpoints. The checke
 
 ## Key Docs
 
+- [ROADMAP.md](ROADMAP.md) — where this project goes next, phase by phase
+- [CLAUDE.md](CLAUDE.md) — how Claude Code works in this repo
 - [Toy Room v3 architecture](docs/virtual-toy-v3-architecture.md)
-- [Hugging Face Spaces and submission notes](docs/hf-spaces-submission.md)
-- [Prize qualification evidence](docs/prize-qualification.md)
+- [Hugging Face Spaces deployment notes](docs/hf-spaces-submission.md)
 - [HF blog draft](docs/hf-blog-draft.md)
-- [Discord submission draft](docs/discord-submission-post.md)
 
 ## Toy Room v3
 
@@ -288,7 +280,7 @@ Fire Boy, run around the toy room
 
 ## Demo Video
 
-The repository includes a 30-second MP4 capture for the Best Demo package:
+The repository includes a 30-second MP4 capture:
 
 - [`demo/fire-boy-v3-demo.mp4`](demo/fire-boy-v3-demo.mp4)
 - [`demo/fire-boy-v3-demo-thumbnail.png`](demo/fire-boy-v3-demo-thumbnail.png)
@@ -306,22 +298,6 @@ Current local model status for this commit:
 - Action attempts are stored in SQLite at `data/pet-action-events.sqlite3` by default. Inspect `/api/pet-action-stats` and `/api/pet-action-events?limit=50` for policy, latency, token, failure, and target data.
 - Verified local UI command: "Fire Boy, walk around the toy room" produced `interaction: walk`, `speech: "Me walky loop."`, `promptTokens: 1638`, `completionTokens: 9`, `tokensPerSecond: 2.35`, and `clientRoundTripMs: 3880.4`.
 - Verified local API command with an agent-view image: "Fire Boy, pick up the blue box" produced `interaction: pickup`, `promptTokens: 768`, `completionTokens: 7`, `tokensPerSecond: 1.96`, and `serverLatencyMs: 3565.4`.
-
-## Prize Qualification Map
-
-The Build Small Hackathon prize page asks entrants to make prize usage explicit in the Space README. This entry targets:
-
-| Track or prize | Evidence in this repo and Space |
-| --- | --- |
-| Thousand Token Wood | A tiny-world virtual pet where Fire Boy observes objects, reacts to commands, moves, carries toys, speaks, and fires visible powers inside a toy room. |
-| Best MiniCPM Build | Toy Room v3 uses `openbmb/MiniCPM-V-4.6` through the deployed `fireboy-vla-router` Modal app for the embodied VLA skill route: walk/run, pick up, and find/eat berry. `openbmb/MiniCPM-o-4_5` remains the Modal PET/chat fallback lane for general action JSON. MiniCPM5 local routes remain configurable secondary paths. |
-| Best Use of Modal | Two Modal L40S apps are deployed: `fireboy-vla-router` for the MiniCPM-V 4.6 VLA router and `minicpm-omni-45` for the MiniCPM-o fallback gateway. Both use cached model storage and a 180-second scale-down window for judge-facing reliability. |
-| Best Use of Codex | The connected GitHub repo has Codex-attributed commits by `Codex <codex@openai.com>` for v3, Fire Boy command control, MiniCPM-V action-brain wiring, Modal MiniCPM routing, grounding fixes, screenshots, and submission docs. The `/vla-research` page and PDF also describe how OpenAI Codex was used holistically throughout the build. |
-| Best Agent | Commands become strict PET action JSON, then execute as animations, speech, powers, particles, object pickup/carry, and physics operations. |
-| Off Brand / custom UI | The user-facing app is a custom Three.js toy room inside a Gradio-compatible Space, not a default Gradio chat screen. |
-| Best Demo | A short MP4 is kept at `demo/fire-boy-v3-demo.mp4` and shows pickup, fireball, run-around, speech, loop metrics, and the live toy controls. `/fireboy-policy-gallery` and `/vla-research` provide deeper demo evidence. |
-
-This entry does **not** claim the Nemotron hardware prize because no Nemotron model is currently in the runtime. It also does not claim Tiny Titan for the MiniCPM-o Modal path, because MiniCPM-o 4.5 is larger than a tiny 4B-or-under target; the smaller MiniCPM-V/MiniCPM5 routes remain documented and configurable.
 
 ## Toy Room v2
 
