@@ -59,6 +59,7 @@ Scripts: `./scripts/render_blender_models.sh`, `./scripts/clean_sam_models.sh`,
 
 - README.md doubles as the Hugging Face Space card — **do not break the YAML frontmatter**.
 - `.env.example` contains placeholders only; never commit real Modal endpoint URLs.
-- Two git remotes: `origin` (GitHub) and `hf` (HF Space). Push to `origin` unless the
-  user explicitly asks to deploy the Space.
+- Three git remotes: `origin` (GitHub, tiny-toybox-fireboy-minicpm — the live repo),
+  `hackathon` (build-small-hackathon-v1 — frozen snapshot, do not push), and `hf`
+  (HF Space). Push to `origin` unless the user explicitly asks to deploy the Space.
 - Public build must stay playable without any model endpoint (deterministic fallback).

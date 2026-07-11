@@ -70,7 +70,8 @@ models:
 | Item | Link |
 | --- | --- |
 | Creator | **Sanjay Prasad H S** (`sanjuhs`) |
-| GitHub repo | [sanjuhs/build-small-hackathon-v1](https://github.com/sanjuhs/build-small-hackathon-v1) |
+| GitHub repo | [sanjuhs/tiny-toybox-fireboy-minicpm](https://github.com/sanjuhs/tiny-toybox-fireboy-minicpm) |
+| Hackathon snapshot | [sanjuhs/build-small-hackathon-v1](https://github.com/sanjuhs/build-small-hackathon-v1) (frozen original) |
 | HF collection | [Fire Boy MiniCPM-V VLA Toy Room](https://huggingface.co/collections/sanjuhs/fire-boy-minicpm-v-vla-toy-room-6a30d607f5910fb02c0e19ef) |
 | Canonical HF Space repo | [build-small-hackathon/toy-room-v3](https://huggingface.co/spaces/build-small-hackathon/toy-room-v3) |
 | Canonical live Space | [https://build-small-hackathon-toy-room-v3.hf.space/toy-v3](https://build-small-hackathon-toy-room-v3.hf.space/toy-v3) |
